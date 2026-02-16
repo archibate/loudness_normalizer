@@ -109,7 +109,7 @@ class TestMain:
 
     def test_main_single_file(self, flac_file: Path) -> None:
         """Should process single file."""
-        exit_code = main(["str(flac_file)"])
+        exit_code = main([str(flac_file)])
         assert exit_code == 0
 
     def test_main_directory(self, temp_dir: Path, flac_file_factory) -> None:
