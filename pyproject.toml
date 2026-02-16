@@ -1,0 +1,46 @@
+[project]
+name = "loudness-normalizer"
+version = "1.0.0"
+description = "Tag FLAC and MP3 files with loudness normalization metadata"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+dependencies = [
+    "pyloudnorm>=0.2.0",
+    "soundfile>=0.12.0",
+    "mutagen>=1.47.0",
+    "tqdm>=4.65.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-cov>=4.0.0",
+    "numpy>=1.24.0",
+]
+
+[project.scripts]
+loudness-normalizer = "loudness_normalizer.__main__:main"
+
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_functions = ["test_*"]
+addopts = "-v"
+
+[tool.coverage.run]
+source = ["src/loudness_normalizer"]
+branch = true
+
+[tool.coverage.report]
+exclude_lines = [
+    "pragma: no cover",
+    "if __name__ == .__main__.:",
+]
