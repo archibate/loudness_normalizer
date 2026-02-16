@@ -1,7 +1,7 @@
 # Specification: Loudness Normalizer
 
 ## Metadata
-- **Version**: 1.0.0
+- **Version**: 1.0.1
 - **Status**: Draft
 - **Author**: Spec-Write Agent
 - **Created**: 2026-02-16
@@ -69,8 +69,8 @@ Music enthusiasts who want consistent volume when switching between songs in the
 - **NFR-5**: System shall provide clear error messages for failed operations
 
 #### Compatibility
-- **NFR-6**: System shall require Python 3.8 or higher
-- **NFR-7**: System shall require FFmpeg as a system dependency for MP3 processing
+- **NFR-6**: System shall require Python 3.10 or higher (for pytest 9.x compatibility)
+- **NFR-7**: System shall require FFmpeg 4.0 or higher as a system dependency for MP3 processing
 - **NFR-8**: Generated tags shall be compatible with VLC and Poweramp media players
 
 #### Usability
@@ -88,13 +88,17 @@ Music enthusiasts who want consistent volume when switching between songs in the
 
 | Component | Technology |
 |-----------|------------|
-| Language | Python 3.8+ |
+| Language | Python 3.10+ |
 | CLI Framework | argparse (standard library) |
 | LUFS Measurement (FLAC) | pyloudnorm + soundfile |
 | LUFS Measurement (MP3) | FFmpeg (subprocess) |
 | Metadata Tagging | mutagen |
 | Progress Display | tqdm |
 | Testing | pytest |
+
+### References
+
+- pyloudnorm Academic Paper: https://csteinmetz1.github.io/pyloudnorm-eval/paper/pyloudnorm_preprint.pdf
 
 ### CLI Interface
 
@@ -272,8 +276,8 @@ pytest tests/test_cli_e2e.py -v
 ### Manual Test Steps
 
 #### Prerequisites
-1. Ensure Python 3.8+ is installed
-2. Ensure FFmpeg is installed and available in PATH
+1. Ensure Python 3.10+ is installed
+2. Ensure FFmpeg 4.0+ is installed and available in PATH
 3. Install the package: `pip install -e .`
 
 #### Test Scenario 1: Basic FLAC Processing
@@ -520,4 +524,5 @@ The following features are explicitly out of scope for version 1.0.0:
 
 | Date       | Version | Description       | Author           |
 |------------|---------|-------------------|------------------|
+| 2026-02-16 | 1.0.1   | Update Python requirement to 3.10+ (pytest 9.x compatibility); Add FFmpeg 4.0+ version requirement; Add pyloudnorm academic paper reference | Spec-Write Agent |
 | 2026-02-16 | 1.0.0   | Initial draft     | Spec-Write Agent |
